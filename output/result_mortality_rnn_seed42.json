@@ -1,0 +1,9 @@
+{
+ "task": "mortality",
+ "model": "rnn",
+ "seed": 42,
+ "epochs": 10,
+ "train_seconds": 65,
+ "test_auroc": 0.8669,
+ "test_auprc": 0.4022
+}

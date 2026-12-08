@@ -1,0 +1,9 @@
+{
+ "task": "los",
+ "model": "rnn",
+ "seed": 42,
+ "epochs": 10,
+ "train_seconds": 64,
+ "test_auroc": 0.5898,
+ "test_auprc": 0.2856
+}
