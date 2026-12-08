@@ -1,4 +1,4 @@
 Model,Mortality AUPRC,Mortality AUROC,Prolonged stay AUPRC,Prolonged stay AUROC
 Baseline (RNN),0.4072 ± 0.0059,0.8671 ± 0.0051,0.2882 ± 0.0070,0.5962 ± 0.0092
-Your Method,,,,
-Δ (Method − Baseline),,,,
+RETAIN,0.3188 ± 0.0319,0.8199 ± 0.0033,0.2683 ± 0.0114,0.5659 ± 0.0125
+Δ (RETAIN − Baseline),-0.0884 ± 0.0365,-0.0472 ± 0.0018,-0.0198 ± 0.0046,-0.0303 ± 0.0072
