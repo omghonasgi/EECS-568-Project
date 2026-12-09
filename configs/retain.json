@@ -1,0 +1,6 @@
+{
+ "model": "retain",
+ "epochs": 10,
+ "batch_size": 64,
+ "lr": 0.001
+}
