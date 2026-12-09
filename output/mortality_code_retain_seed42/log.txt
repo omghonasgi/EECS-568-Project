@@ -1,0 +1,46 @@
+2026-12-08 23:40:12 CodeRETAIN(
+  (embeddings): ModuleDict(
+    (conditions): Embedding(5623, 128, padding_idx=0)
+    (procedures): Embedding(1726, 128, padding_idx=0)
+    (drugs): Embedding(3737, 128, padding_idx=0)
+  )
+  (linear_layers): ModuleDict()
+  (retain): ModuleDict(
+    (conditions): CodeRETAINLayer(
+      (dropout_layer): Dropout(p=0.5, inplace=False)
+      (alpha_gru): GRU(128, 128, batch_first=True)
+      (alpha_li): Linear(in_features=128, out_features=1, bias=True)
+      (beta_gru): GRU(128, 128, batch_first=True)
+      (beta_li): Linear(in_features=128, out_features=128, bias=True)
+    )
+    (procedures): CodeRETAINLayer(
+      (dropout_layer): Dropout(p=0.5, inplace=False)
+      (alpha_gru): GRU(128, 128, batch_first=True)
+      (alpha_li): Linear(in_features=128, out_features=1, bias=True)
+      (beta_gru): GRU(128, 128, batch_first=True)
+      (beta_li): Linear(in_features=128, out_features=128, bias=True)
+    )
+    (drugs): CodeRETAINLayer(
+      (dropout_layer): Dropout(p=0.5, inplace=False)
+      (alpha_gru): GRU(128, 128, batch_first=True)
+      (alpha_li): Linear(in_features=128, out_features=1, bias=True)
+      (beta_gru): GRU(128, 128, batch_first=True)
+      (beta_li): Linear(in_features=128, out_features=128, bias=True)
+    )
+  )
+  (fc): Linear(in_features=384, out_features=1, bias=True)
+)
+2026-12-08 23:40:12 Metrics: ['roc_auc', 'pr_auc']
+2026-12-08 23:40:12 Device: cpu
+2026-12-08 23:40:12 
+2026-12-08 23:40:12 Training:
+2026-12-08 23:40:12 Batch size: 64
+2026-12-08 23:40:12 Optimizer: <class 'torch.optim.adam.Adam'>
+2026-12-08 23:40:12 Optimizer params: {'lr': 0.001}
+2026-12-08 23:40:12 Weight decay: 0.0
+2026-12-08 23:40:12 Max grad norm: None
+2026-12-08 23:40:12 Val dataloader: <torch.utils.data.dataloader.DataLoader object at 0x17b5a0850>
+2026-12-08 23:40:12 Monitor: roc_auc
+2026-12-08 23:40:12 Monitor criterion: max
+2026-12-08 23:40:12 Epochs: 10
+2026-12-08 23:40:12 

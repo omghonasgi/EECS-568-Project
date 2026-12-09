@@ -1,9 +1,0 @@
-{
- "task": "los",
- "model": "retain",
- "seed": 43,
- "epochs": 10,
- "train_seconds": 122,
- "test_auroc": 0.5787,
- "test_auprc": 0.2815
-}

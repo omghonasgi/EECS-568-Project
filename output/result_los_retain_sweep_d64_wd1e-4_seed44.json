@@ -4,10 +4,10 @@
  "seed": 44,
  "epochs": 10,
  "hparams": {
-  "embedding_dim": 32,
+  "embedding_dim": 64,
   "weight_decay": 0.0001
  },
- "train_seconds": 6218,
- "test_auroc": 0.6133,
- "test_auprc": 0.3059
+ "train_seconds": 83,
+ "test_auroc": 0.6012,
+ "test_auprc": 0.2936
 }
