@@ -6,6 +6,11 @@ Data: unzip the official synthetic_mimic3_eecs568.zip from Canvas into ./data/ a
 Run the baseline for each task (10 epochs) with the three seeds required for the report:
     python baseline_synthetic_mimic3_rnn.py --task mortality --model rnn --seed 42   # then 43, 44
     python baseline_synthetic_mimic3_rnn.py --task los       --model rnn --seed 42
+Tuned RETAIN + beta ablation (Table 2; PDF suggests removing beta):
+    python baseline_synthetic_mimic3_rnn.py --task mortality --model retain \\
+        --embedding_dim 64 --weight_decay 1e-4 --exp_suffix _sweep_d64_wd1e-4 --seed 42
+    python baseline_synthetic_mimic3_rnn.py --task mortality --model retain \\
+        --embedding_dim 64 --weight_decay 1e-4 --no_beta --exp_suffix _sweep_d64_wd1e-4_nobeta --seed 42
 Both tasks use the same cohort of 45,006 admissions and the same split 36,011 / 4,495 / 4,500.
 """
 import hashlib
@@ -17,11 +22,13 @@ import time
 
 import torch
 from pyhealth.datasets import MIMIC3Dataset, get_dataloader, split_by_patient
-from pyhealth.models import RETAIN, RNN, Transformer
+from pyhealth.models import RNN, Transformer
 from pyhealth.trainer import Trainer
 from pyhealth.utils import set_seed
 
-MODELS = {"rnn": RNN, "retain": RETAIN, "transformer": Transformer}
+from retain_ablate import AblationRETAIN
+
+MODELS = {"rnn": RNN, "retain": AblationRETAIN, "transformer": Transformer}
 SPLIT_SEED = 42  # the data split is the same for every run; --seed only changes model init and training
 
 # SHA-256 of the official course files (synthetic_mimic3_eecs568.zip on Canvas)
@@ -108,7 +115,10 @@ def main():
     ap.add_argument("--lr", type=float, default=None)
     ap.add_argument("--weight_decay", type=float, default=None)
     ap.add_argument("--exp_suffix", default="", help="appended to the output name so tuned runs do not overwrite the defaults")
+    ap.add_argument("--no_beta", action="store_true", help="RETAIN ablation only: disable beta gate (beta=1). Omit for full RETAIN.")
     args = ap.parse_args()
+    if args.no_beta and args.model != "retain":
+        ap.error("--no_beta only applies to --model retain")
 
     if args.verify:
         sys.exit(0 if verify(args.root) else 1)
@@ -144,6 +154,9 @@ def main():
     # STEP 3: define model
     set_seed(args.seed)
     model_kwargs = {k: getattr(args, k) for k in ("embedding_dim", "dropout") if getattr(args, k) is not None}
+    if args.model == "retain":
+        # default use_beta=True => full RETAIN; --no_beta turns the gate off for Table 2
+        model_kwargs["use_beta"] = not args.no_beta
     model = MODELS[args.model](
         dataset=sample_dataset,
         feature_keys=["conditions", "procedures", "drugs"],
@@ -151,7 +164,10 @@ def main():
         mode="binary",
         **model_kwargs,
     )
-    print(f"[model] {args.model} params={sum(p.numel() for p in model.parameters()):,}")
+    print(
+        f"[model] {args.model}{args.exp_suffix} params={sum(p.numel() for p in model.parameters()):,} "
+        f"use_beta={getattr(model, 'use_beta', None)}"
+    )
 
     # STEP 4: train (checkpoints and logs go to --output)
     trainer = Trainer(model=model, metrics=["roc_auc", "pr_auc"], output_path=args.output, exp_name=f"{args.task}_{args.model}{args.exp_suffix}")
@@ -166,8 +182,21 @@ def main():
 
     # STEP 5: evaluate on the held-out test split
     metrics = trainer.evaluate(test_dl)
-    result = {"task": args.task, "model": args.model, "seed": args.seed, "epochs": args.epochs, "hparams": {**model_kwargs, **{k: getattr(args, k) for k in ("lr", "weight_decay") if getattr(args, k) is not None}}, "train_seconds": round(train_s),
-              "test_auroc": round(float(metrics["roc_auc"]), 4), "test_auprc": round(float(metrics["pr_auc"]), 4)}
+    hparams = {
+        **{k: v for k, v in model_kwargs.items() if k != "use_beta"},
+        **{k: getattr(args, k) for k in ("lr", "weight_decay") if getattr(args, k) is not None},
+        "use_beta": getattr(model, "use_beta", None),
+    }
+    result = {
+        "task": args.task,
+        "model": args.model,
+        "seed": args.seed,
+        "epochs": args.epochs,
+        "hparams": hparams,
+        "train_seconds": round(train_s),
+        "test_auroc": round(float(metrics["roc_auc"]), 4),
+        "test_auprc": round(float(metrics["pr_auc"]), 4),
+    }
     print(json.dumps(result, indent=1))
     with open(f"{args.output}/result_{args.task}_{args.model}{args.exp_suffix}_seed{args.seed}.json", "w") as f:
         json.dump(result, f, indent=1)
