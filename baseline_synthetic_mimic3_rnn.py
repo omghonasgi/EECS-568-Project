@@ -102,6 +102,12 @@ def main():
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--dev", action="store_true", help="load only a small subset of patients for debugging")
     ap.add_argument("--output", default="./output")
+    # optional tuning flags: unset = PyHealth defaults, so the original baseline runs are unchanged
+    ap.add_argument("--embedding_dim", type=int, default=None)
+    ap.add_argument("--dropout", type=float, default=None)
+    ap.add_argument("--lr", type=float, default=None)
+    ap.add_argument("--weight_decay", type=float, default=None)
+    ap.add_argument("--exp_suffix", default="", help="appended to the output name so tuned runs do not overwrite the defaults")
     args = ap.parse_args()
 
     if args.verify:
@@ -137,26 +143,33 @@ def main():
 
     # STEP 3: define model
     set_seed(args.seed)
+    model_kwargs = {k: getattr(args, k) for k in ("embedding_dim", "dropout") if getattr(args, k) is not None}
     model = MODELS[args.model](
         dataset=sample_dataset,
         feature_keys=["conditions", "procedures", "drugs"],
         label_key="label",
         mode="binary",
+        **model_kwargs,
     )
     print(f"[model] {args.model} params={sum(p.numel() for p in model.parameters()):,}")
 
     # STEP 4: train (checkpoints and logs go to --output)
-    trainer = Trainer(model=model, metrics=["roc_auc", "pr_auc"], output_path=args.output, exp_name=f"{args.task}_{args.model}")
+    trainer = Trainer(model=model, metrics=["roc_auc", "pr_auc"], output_path=args.output, exp_name=f"{args.task}_{args.model}{args.exp_suffix}")
     t0 = time.time()
-    trainer.train(train_dataloader=train_dl, val_dataloader=val_dl, epochs=args.epochs, monitor="roc_auc")
+    train_kwargs = {}
+    if args.lr is not None:
+        train_kwargs["optimizer_params"] = {"lr": args.lr}
+    if args.weight_decay is not None:
+        train_kwargs["weight_decay"] = args.weight_decay
+    trainer.train(train_dataloader=train_dl, val_dataloader=val_dl, epochs=args.epochs, monitor="roc_auc", **train_kwargs)
     train_s = time.time() - t0
 
     # STEP 5: evaluate on the held-out test split
     metrics = trainer.evaluate(test_dl)
-    result = {"task": args.task, "model": args.model, "seed": args.seed, "epochs": args.epochs, "train_seconds": round(train_s),
+    result = {"task": args.task, "model": args.model, "seed": args.seed, "epochs": args.epochs, "hparams": {**model_kwargs, **{k: getattr(args, k) for k in ("lr", "weight_decay") if getattr(args, k) is not None}}, "train_seconds": round(train_s),
               "test_auroc": round(float(metrics["roc_auc"]), 4), "test_auprc": round(float(metrics["pr_auc"]), 4)}
     print(json.dumps(result, indent=1))
-    with open(f"{args.output}/result_{args.task}_{args.model}_seed{args.seed}.json", "w") as f:
+    with open(f"{args.output}/result_{args.task}_{args.model}{args.exp_suffix}_seed{args.seed}.json", "w") as f:
         json.dump(result, f, indent=1)
 
 

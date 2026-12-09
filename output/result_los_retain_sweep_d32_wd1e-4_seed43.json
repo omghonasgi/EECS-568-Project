@@ -1,0 +1,13 @@
+{
+ "task": "los",
+ "model": "retain",
+ "seed": 43,
+ "epochs": 10,
+ "hparams": {
+  "embedding_dim": 32,
+  "weight_decay": 0.0001
+ },
+ "train_seconds": 382,
+ "test_auroc": 0.6109,
+ "test_auprc": 0.2981
+}

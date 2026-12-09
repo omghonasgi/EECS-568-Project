@@ -1,0 +1,13 @@
+{
+ "task": "mortality",
+ "model": "retain",
+ "seed": 42,
+ "epochs": 5,
+ "hparams": {
+  "embedding_dim": 64,
+  "weight_decay": 0.0001
+ },
+ "train_seconds": 33,
+ "test_auroc": 0.8459,
+ "test_auprc": 0.3486
+}
