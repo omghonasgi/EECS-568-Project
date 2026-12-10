@@ -1,0 +1,3 @@
+Model Variant,AUPRC,AUROC
+Your Method (Full),0.4437 ± 0.0061,0.8669 ± 0.0076
+Full w/o β (feature-level gate),0.4189 ± 0.0045,0.8592 ± 0.0020

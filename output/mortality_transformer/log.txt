@@ -1,0 +1,185 @@
+2026-12-08 17:25:24 Transformer(
+  (embeddings): ModuleDict(
+    (conditions): Embedding(5623, 128, padding_idx=0)
+    (procedures): Embedding(1726, 128, padding_idx=0)
+    (drugs): Embedding(3737, 128, padding_idx=0)
+  )
+  (linear_layers): ModuleDict()
+  (transformer): ModuleDict(
+    (conditions): TransformerLayer(
+      (transformer): ModuleList(
+        (0): TransformerBlock(
+          (attention): MultiHeadedAttention(
+            (linear_layers): ModuleList(
+              (0-2): 3 x Linear(in_features=128, out_features=128, bias=False)
+            )
+            (output_linear): Linear(in_features=128, out_features=128, bias=False)
+            (attention): Attention()
+            (dropout): Dropout(p=0.1, inplace=False)
+          )
+          (feed_forward): PositionwiseFeedForward(
+            (w_1): Linear(in_features=128, out_features=512, bias=True)
+            (w_2): Linear(in_features=512, out_features=128, bias=True)
+            (dropout): Dropout(p=0.5, inplace=False)
+            (activation): GELU(approximate='none')
+          )
+          (input_sublayer): SublayerConnection(
+            (norm): LayerNorm((128,), eps=1e-05, elementwise_affine=True, bias=True)
+            (dropout): Dropout(p=0.5, inplace=False)
+          )
+          (output_sublayer): SublayerConnection(
+            (norm): LayerNorm((128,), eps=1e-05, elementwise_affine=True, bias=True)
+            (dropout): Dropout(p=0.5, inplace=False)
+          )
+          (dropout): Dropout(p=0.5, inplace=False)
+        )
+      )
+    )
+    (procedures): TransformerLayer(
+      (transformer): ModuleList(
+        (0): TransformerBlock(
+          (attention): MultiHeadedAttention(
+            (linear_layers): ModuleList(
+              (0-2): 3 x Linear(in_features=128, out_features=128, bias=False)
+            )
+            (output_linear): Linear(in_features=128, out_features=128, bias=False)
+            (attention): Attention()
+            (dropout): Dropout(p=0.1, inplace=False)
+          )
+          (feed_forward): PositionwiseFeedForward(
+            (w_1): Linear(in_features=128, out_features=512, bias=True)
+            (w_2): Linear(in_features=512, out_features=128, bias=True)
+            (dropout): Dropout(p=0.5, inplace=False)
+            (activation): GELU(approximate='none')
+          )
+          (input_sublayer): SublayerConnection(
+            (norm): LayerNorm((128,), eps=1e-05, elementwise_affine=True, bias=True)
+            (dropout): Dropout(p=0.5, inplace=False)
+          )
+          (output_sublayer): SublayerConnection(
+            (norm): LayerNorm((128,), eps=1e-05, elementwise_affine=True, bias=True)
+            (dropout): Dropout(p=0.5, inplace=False)
+          )
+          (dropout): Dropout(p=0.5, inplace=False)
+        )
+      )
+    )
+    (drugs): TransformerLayer(
+      (transformer): ModuleList(
+        (0): TransformerBlock(
+          (attention): MultiHeadedAttention(
+            (linear_layers): ModuleList(
+              (0-2): 3 x Linear(in_features=128, out_features=128, bias=False)
+            )
+            (output_linear): Linear(in_features=128, out_features=128, bias=False)
+            (attention): Attention()
+            (dropout): Dropout(p=0.1, inplace=False)
+          )
+          (feed_forward): PositionwiseFeedForward(
+            (w_1): Linear(in_features=128, out_features=512, bias=True)
+            (w_2): Linear(in_features=512, out_features=128, bias=True)
+            (dropout): Dropout(p=0.5, inplace=False)
+            (activation): GELU(approximate='none')
+          )
+          (input_sublayer): SublayerConnection(
+            (norm): LayerNorm((128,), eps=1e-05, elementwise_affine=True, bias=True)
+            (dropout): Dropout(p=0.5, inplace=False)
+          )
+          (output_sublayer): SublayerConnection(
+            (norm): LayerNorm((128,), eps=1e-05, elementwise_affine=True, bias=True)
+            (dropout): Dropout(p=0.5, inplace=False)
+          )
+          (dropout): Dropout(p=0.5, inplace=False)
+        )
+      )
+    )
+  )
+  (fc): Linear(in_features=384, out_features=1, bias=True)
+)
+2026-12-08 17:25:24 Metrics: ['roc_auc', 'pr_auc']
+2026-12-08 17:25:24 Device: cpu
+2026-12-08 17:25:24 
+2026-12-08 17:25:24 Training:
+2026-12-08 17:25:24 Batch size: 64
+2026-12-08 17:25:24 Optimizer: <class 'torch.optim.adam.Adam'>
+2026-12-08 17:25:24 Optimizer params: {'lr': 0.001}
+2026-12-08 17:25:24 Weight decay: 0.0
+2026-12-08 17:25:24 Max grad norm: None
+2026-12-08 17:25:24 Val dataloader: <torch.utils.data.dataloader.DataLoader object at 0x1488ace50>
+2026-12-08 17:25:24 Monitor: roc_auc
+2026-12-08 17:25:24 Monitor criterion: max
+2026-12-08 17:25:24 Epochs: 10
+2026-12-08 17:25:24 
+2026-12-08 17:25:34 --- Train epoch-0, step-563 ---
+2026-12-08 17:25:34 loss: 0.2000
+2026-12-08 17:25:34 --- Eval epoch-0, step-563 ---
+2026-12-08 17:25:34 roc_auc: 0.8408
+2026-12-08 17:25:34 pr_auc: 0.2978
+2026-12-08 17:25:34 loss: 0.1294
+2026-12-08 17:25:34 New best roc_auc score (0.8408) at epoch-0, step-563
+2026-12-08 17:25:34 
+2026-12-08 17:25:44 --- Train epoch-1, step-1126 ---
+2026-12-08 17:25:44 loss: 0.1425
+2026-12-08 17:25:45 --- Eval epoch-1, step-1126 ---
+2026-12-08 17:25:45 roc_auc: 0.8500
+2026-12-08 17:25:45 pr_auc: 0.3462
+2026-12-08 17:25:45 loss: 0.1265
+2026-12-08 17:25:45 New best roc_auc score (0.8500) at epoch-1, step-1126
+2026-12-08 17:25:45 
+2026-12-08 17:25:54 --- Train epoch-2, step-1689 ---
+2026-12-08 17:25:54 loss: 0.1300
+2026-12-08 17:25:55 --- Eval epoch-2, step-1689 ---
+2026-12-08 17:25:55 roc_auc: 0.8514
+2026-12-08 17:25:55 pr_auc: 0.3650
+2026-12-08 17:25:55 loss: 0.1242
+2026-12-08 17:25:55 New best roc_auc score (0.8514) at epoch-2, step-1689
+2026-12-08 17:25:55 
+2026-12-08 17:26:04 --- Train epoch-3, step-2252 ---
+2026-12-08 17:26:04 loss: 0.1152
+2026-12-08 17:26:05 --- Eval epoch-3, step-2252 ---
+2026-12-08 17:26:05 roc_auc: 0.8501
+2026-12-08 17:26:05 pr_auc: 0.3773
+2026-12-08 17:26:05 loss: 0.1302
+2026-12-08 17:26:05 
+2026-12-08 17:26:14 --- Train epoch-4, step-2815 ---
+2026-12-08 17:26:14 loss: 0.1021
+2026-12-08 17:26:14 --- Eval epoch-4, step-2815 ---
+2026-12-08 17:26:14 roc_auc: 0.8378
+2026-12-08 17:26:14 pr_auc: 0.4029
+2026-12-08 17:26:14 loss: 0.1444
+2026-12-08 17:26:14 
+2026-12-08 17:26:24 --- Train epoch-5, step-3378 ---
+2026-12-08 17:26:24 loss: 0.0891
+2026-12-08 17:26:24 --- Eval epoch-5, step-3378 ---
+2026-12-08 17:26:24 roc_auc: 0.8204
+2026-12-08 17:26:24 pr_auc: 0.3100
+2026-12-08 17:26:24 loss: 0.1667
+2026-12-08 17:26:24 
+2026-12-08 17:26:34 --- Train epoch-6, step-3941 ---
+2026-12-08 17:26:34 loss: 0.0777
+2026-12-08 17:26:34 --- Eval epoch-6, step-3941 ---
+2026-12-08 17:26:34 roc_auc: 0.8220
+2026-12-08 17:26:34 pr_auc: 0.3029
+2026-12-08 17:26:34 loss: 0.1788
+2026-12-08 17:26:34 
+2026-12-08 17:26:44 --- Train epoch-7, step-4504 ---
+2026-12-08 17:26:44 loss: 0.0639
+2026-12-08 17:26:44 --- Eval epoch-7, step-4504 ---
+2026-12-08 17:26:44 roc_auc: 0.8156
+2026-12-08 17:26:44 pr_auc: 0.3408
+2026-12-08 17:26:44 loss: 0.2112
+2026-12-08 17:26:44 
+2026-12-08 17:26:53 --- Train epoch-8, step-5067 ---
+2026-12-08 17:26:53 loss: 0.0503
+2026-12-08 17:26:54 --- Eval epoch-8, step-5067 ---
+2026-12-08 17:26:54 roc_auc: 0.8005
+2026-12-08 17:26:54 pr_auc: 0.2712
+2026-12-08 17:26:54 loss: 0.2703
+2026-12-08 17:26:54 
+2026-12-08 17:27:03 --- Train epoch-9, step-5630 ---
+2026-12-08 17:27:03 loss: 0.0419
+2026-12-08 17:27:03 --- Eval epoch-9, step-5630 ---
+2026-12-08 17:27:03 roc_auc: 0.8109
+2026-12-08 17:27:03 pr_auc: 0.3026
+2026-12-08 17:27:03 loss: 0.2788
+2026-12-08 17:27:03 Loaded best model

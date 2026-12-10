@@ -1,9 +1,0 @@
-{
- "task": "mortality",
- "model": "retain",
- "seed": 44,
- "epochs": 10,
- "train_seconds": 134,
- "test_auroc": 0.8234,
- "test_auprc": 0.2996
-}
